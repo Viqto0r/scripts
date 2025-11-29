@@ -1,0 +1,31 @@
+{
+  "name": "scripts",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "start": "npm run dev",
+    "dev": "browser-sync src -w --server --files '**/*.css,**/*.js,**/*.html'",
+    "serve:dist": "browser-sync dist -w --server --files '**/*.css,**/*.js,**/*.html'",
+    "build:clean": "rimraf dist",
+    "build:copy": "cpy src/**/* dist --ignore=src/**/*.css,src/**/*.js",
+    "build:css": "postcss src/css/*.css --dir dist/css --use cssnano",
+    "build:js": "uglifyjs src/js/*.js -o dist/js/main.min.js -c -m",
+    "build:images": "imagemin src/images/* --out-dir=dist/images",
+    "build": "npm run build:clean && npm run build:copy && npm run build:css && npm run build:js && npm run build:images",
+    "serve:dist": "browser-sync dist -w --server"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "browser-sync": "^3.0.4",
+    "cpy-cli": "^6.0.0",
+    "cssnano": "^7.1.2",
+    "imagemin-cli": "^8.0.0",
+    "postcss-cli": "^11.0.1",
+    "rimraf": "^6.1.2",
+    "uglify-js": "^3.19.3"
+  }
+}
